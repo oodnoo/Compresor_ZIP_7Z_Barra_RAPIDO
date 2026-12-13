@@ -1,0 +1,45 @@
+COMPRESOR ZIP / 7Z - CON KB, MB Y GB
+
+1. Extrae todos los archivos del paquete en una misma carpeta.
+2. Ejecuta COMPRESOR_PORTABLE.bat.
+3. Arrastra la carpeta o un archivo .zip/.7z a la ventana y pulsa Enter.
+4. Elige KB, MB o GB (se sugiere una unidad segun el tamano de origen).
+5. Elige el formato final ZIP o 7Z.
+6. Introduce el tamano objetivo y pulsa Enter. Puedes usar decimales.
+
+La unidad elegida es independiente del tamano del origen.
+Ejemplo: origen 2 GB -> objetivo 750 MB, o 800000 KB.
+
+El programa intenta varias configuraciones y muestra progreso,
+velocidad estimada y tiempo. No garantiza alcanzar cualquier tamano:
+la compresion sin perdida depende del contenido.
+
+7-Zip se detecta si ya esta instalado. Si falta, se intenta descargar
+una version portable oficial en el primer uso (requiere Internet).
+El original nunca se elimina ni se modifica.
+
+NUEVA BARRA: aparece desde el inicio de cada intento.
+Si 7-Zip comunica el porcentaje, muestra progreso real, velocidad y ETA.
+Si no comunica porcentaje, muestra una barra en movimiento y el tiempo
+transcurrido, sin inventar el porcentaje ni el tiempo restante.
+
+CORRECCIONES (07/12/2026)
+- La descarga de 7-Zip portable pedia la version 26.06, que no existe.
+  Ahora prueba versiones publicadas (26.04, 26.03 ... 25.01) en 7-zip.org y GitHub.
+- Se detecta 7-Zip instalado aunque PowerShell sea de 32 bits o 7z este en el PATH.
+- Los logs de progreso ya no se vacian desde dos hilos a la vez (podia fallar).
+- El porcentaje ya no se confunde con un '%' en el nombre de un archivo.
+- El codigo 1 de 7-Zip (aviso, p. ej. archivo bloqueado) ya no se trata como error.
+- Un ZIP/7Z con contrasena ya no deja el programa colgado: muestra un error.
+- El tiempo ya no se reinicia a 00 al superar 24 horas.
+- Mensajes de error de 7-Zip limpios (sin caracteres de control).
+
+VERSION RAPIDA (07/12/2026)
+- Primero se hace un intento rapido (nivel 5). Si ya cumple el objetivo, termina ahi.
+- Si el resultado rapido queda a mas de un 15% del objetivo, se salta directamente
+  al nivel maximo (sin probar niveles intermedios que no lo alcanzarian).
+- Usa todos los nucleos del procesador (-mmt=on).
+- Los intentos se guardan junto al archivo final y al terminar solo se renombran:
+  ya no se copian gigas desde la carpeta temporal.
+- Los intentos descartados se borran al momento para liberar espacio.
+- Si un ZIP/7Z ya pesa menos que el objetivo y no cambias de formato, no se recomprime.
